@@ -390,11 +390,11 @@ Domain-specific details load automatically via `.claude/rules/` when you work on
 Domain-specific gotchas are in `.claude/rules/` and load only when working on relevant files. These are general gotchas that apply across the project:
 
 - **Project detection uses git root** - Memos are stored by project detected from `cwd`, not the memex folder itself
-- **Plugin cache staleness** - Claude Code loads from `~/.claude/plugins/cache/`, not live source. After changing `plugin.json` or hooks, reinstall: `claude plugin uninstall memex@memex-plugins --scope user && claude plugin install memex@memex-plugins --scope user`. Already-open sessions keep the old config until restarted
+- **Plugin cache staleness** - Claude Code loads from `~/.claude/plugins/cache/`, not live source. After changing `plugin.json` or hooks, reinstall: `claude plugin uninstall memex@memex-local --scope user && claude plugin install memex@memex-local --scope user`. Already-open sessions keep the old config until restarted
 - **`package = true` + two-layer distribution** - `uv tool install .` gives the global `memex` CLI for any bash-capable agent. `claude plugin install` adds hooks and slash commands for Claude Code. Core code lives in `src/memex/`; `scripts/` exists for backward compatibility
 - **`bin/memex` uses `PYTHONPATH=src` for live source** - The shell wrapper runs the local package without rebuilding a wheel, so edits are picked up immediately. Keep that behavior for local development
 - **`${CLAUDE_PLUGIN_ROOT}` is cache, not vault** - In command files, this env var points to the plugin cache location, not the memex vault. Read `~/.memex/config.json` or use the `memex` CLI for vault path resolution
-- **Plugin cache venv is separate** - The cache at `~/.claude/plugins/cache/memex-plugins/memex/<version>/` has its own venv. If plugin behavior differs from local runs, verify the cache environment separately
+- **Plugin cache venv is separate** - The cache at `~/.claude/plugins/cache/memex-local/memex/<version>/` has its own venv. If plugin behavior differs from local runs, verify the cache environment separately
 - **`memex` CLI resolves vault path automatically** - No `cd` needed for `memex search`, `memex timeline`, `memex ask`, or `memex index rebuild`. For Obsidian CLI and dreamer, `cd` to the vault is still required
 - **Debug perf by narrowing, not orchestrating** - When something is slow, don't spawn background agents or build elaborate profiling harnesses. Go direct: narrow to the exact call, inspect
 - **Background bash output buffering** - `2>/dev/null`, `| head`, and `2>&1` redirects can swallow or buffer Python output in background tasks. Write to a file directly (`> /tmp/results.txt`) and `cat` it after, or use `PYTHONUNBUFFERED=1`
